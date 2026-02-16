@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz cumpleaños</title>
+
+<!-- Fuentes -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: radial-gradient(circle at center, #111111 0%, #000000 70%);
+    color:white;
+    text-align:center;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Luz difusa */
+body::before{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:#1e90ff;
+    filter:blur(200px);
+    opacity:0.15;
+    border-radius:50%;
+}
+
+/* Contenedor */
+.container{
+    position:relative;
+    z-index:2;
+    animation: fadeIn 2s ease-in-out;
+}
+
+/* TÍTULO gordito brillante */
+h2{
+    font-family:'Poppins', sans-serif;
+    font-weight:800;
+    font-size:45px;
+    color:#1e90ff;
+    text-shadow:0 0 15px #1e90ff,
+                0 0 30px #1e90ff,
+                0 0 50px #1e90ff;
+}
+
+/* Texto más fino y diferente */
+p{
+    font-family:'Montserrat', sans-serif;
+    font-weight:300;
+    font-size:20px;
+    line-height:1.6;
+    margin-top:20px;
+}
+
+/* Animación texto */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Globos */
+.balloon{
+    position:absolute;
+    bottom:-150px;
+    width:60px;
+    height:80px;
+    background:#1e90ff;
+    border-radius:50%;
+    animation: floatUp 10s linear infinite;
+    opacity:0.8;
+}
+
+.balloon::after{
+    content:"";
+    position:absolute;
+    width:2px;
+    height:60px;
+    background:white;
+    top:80px;
+    left:29px;
+}
+
+.balloon:nth-child(1){ left:10%; animation-delay:0s; }
+.balloon:nth-child(2){ left:30%; animation-delay:2s; }
+.balloon:nth-child(3){ left:60%; animation-delay:4s; }
+.balloon:nth-child(4){ left:80%; animation-delay:1s; }
+
+@keyframes floatUp{
+    from{ transform:translateY(0); }
+    to{ transform:translateY(-120vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Feliz cumpleaños, Richard 🖤🎉</h2>
+    <p>
+        Gracias por ser tan increíble.<br>
+        Desde Guatemala hasta Perú,<br>
+        siempre voy a estar apoyándote.<br><br>
+        Eres mi rider favorito 🏍️💙
+    </p>
+</div>
+
+<!-- Globos -->
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+
+<script>
+confetti({
+    particleCount: 200,
+    spread: 120,
+    origin: { y: 0.6 }
+});
+</script>
+
+</body>
+</html>
